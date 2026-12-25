@@ -30,10 +30,10 @@ jobs:
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@4.0.0
         with:
-          server: ftp.mbbagro.com
+          server: 23.153.104.119
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
-          server-dir: /webtools.sarwar.com.bd/
+          server-dir: /webtools.sarwar.com.bd/public_html/
 
       - name: 📝 Run additional commands
         run: |
