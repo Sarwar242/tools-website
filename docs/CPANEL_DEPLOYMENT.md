@@ -8,32 +8,7 @@ The issue is caused by **cached routes** from a previous deployment. Laravel cac
 
 ## Quick Fix (Recommended)
 
-### Option 1: Use the Cache Clearing URL
-1. Visit this URL in your browser:
-   ```
-   https://webtools.sarwar.com.bd/clear-cache-deploy
-   ```
-
-2. You should see a JSON response confirming all caches are cleared:
-   ```json
-   {
-     "message": "All caches cleared successfully!",
-     "commands": {
-       "route:clear": "Done",
-       "cache:clear": "Done",
-       "config:clear": "Done",
-       "view:clear": "Done"
-     }
-   }
-   ```
-
-3. **IMPORTANT**: After your site works, comment out or remove the cache-clearing route in `routes/web.php` for security:
-   ```php
-   // Comment out these lines after fixing:
-   // Route::get('/clear-cache-deploy', function () { ... });
-   ```
-
-### Option 2: Use cPanel Terminal (If SSH Access Available)
+### Option 1: Use cPanel Terminal
 1. Log in to cPanel
 2. Go to **Terminal** or use SSH
 3. Navigate to your Laravel directory:
@@ -65,7 +40,7 @@ The issue is caused by **cached routes** from a previous deployment. Laravel cac
    php artisan view:cache
    ```
 
-### Option 3: Manual File Deletion (If No Terminal Access)
+### Option 2: Manual File Deletion (If No Terminal Access)
 1. Using cPanel File Manager, delete these cache files:
    - `bootstrap/cache/routes-v7.php`
    - `bootstrap/cache/config.php`
@@ -194,4 +169,4 @@ The error occurs because:
 
 **Solution**: Clear all caches, especially route cache!
 
-Most reliable method: Visit `https://webtools.sarwar.com.bd/clear-cache-deploy`
+Most reliable method: run `php artisan optimize:clear` in cPanel Terminal
