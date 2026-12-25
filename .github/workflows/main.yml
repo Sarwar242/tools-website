@@ -1,57 +1,81 @@
+name: Test and deploy
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
 
-name: 🚀 Deploy website on push
+permissions:
+  contents: read
+
 jobs:
-  web-deploy:
-    name: 🎉 Deploy
+  tests:
     runs-on: ubuntu-latest
     steps:
-      - name: 🚚 Get latest code
-        uses: actions/checkout@v2.3.2
+      - uses: actions/checkout@v4
 
-      - name: Install Composer Dependencies
-        run: composer install --prefer-dist --no-progress --no-suggest
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring, gd
+          coverage: none
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
-
-      - name: Install npm dependencies
-        run: npm ci
+          cache: npm
 
       - name: Build assets
-        run: npm run build
-        
-      - name: 📂 Sync files
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run tests
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          vendor/bin/phpunit
+
+  deploy:
+    # Only a push to main goes live, and only when the tests pass
+    if: github.event_name == 'push'
+    needs: tests
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Build assets
+        run: |
+          npm ci
+          npm run build
+
+      # FTP can't run commands on the server. When a release has new database
+      # migrations, run "php artisan migrate --force" in cPanel Terminal.
+      - name: Upload to the live site
         uses: SamKirkland/FTP-Deploy-Action@4.0.0
         with:
           server: 23.153.104.119
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
           server-dir: /webtools.sarwar.com.bd/public_html/
-
-      - name: 📝 Run additional commands
-        run: |
-          # Add your commands here
-          echo "Running additional commands after deployment"
-          composer dump-autoload
-          # Set up environment for deployment without database dependency
-          cp .env.example .env
-          php artisan key:generate --ansi
-          # Create SQLite database file if using SQLite
-          mkdir -p database
-          touch database/database.sqlite
-          # Set proper permissions for storage and bootstrap cache
-          chmod -R 755 storage/
-          chmod -R 755 bootstrap/cache/
-          # Run migrations to create required tables
-          php artisan migrate --force --no-interaction
-          # Clear caches (now that database tables exist)
-          php artisan optimize:clear
-          # Remove diagnostic files for security
-          rm -f public/info.php public/test.php
