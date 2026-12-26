@@ -57,8 +57,9 @@ jobs:
           php-version: '8.3'
           coverage: none
 
+      # The live site doesn't need PHPUnit and the other development packages
       - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-progress --no-interaction
+        run: composer install --no-dev --prefer-dist --no-progress --no-interaction
 
       - uses: actions/setup-node@v4
         with:
@@ -70,12 +71,29 @@ jobs:
           npm ci
           npm run build
 
+      - name: Show the maintenance page
+        env:
+          FTP_LOGIN: ${{ secrets.ftp_username }}:${{ secrets.ftp_password }}
+        run: |
+          sed "s/__UNTIL__/$(( $(date +%s) + 3600 ))/" .github/maintenance.php > "$RUNNER_TEMP/maintenance.php"
+          curl --silent --show-error --fail --retry 3 --connect-timeout 20 --user "$FTP_LOGIN" --upload-file "$RUNNER_TEMP/maintenance.php" "ftp://23.153.104.119/%2Fwebtools.sarwar.com.bd/public_html/storage/framework/maintenance.php"
+
       # FTP can't run commands on the server. When a release has new database
       # migrations, run "php artisan migrate --force" in cPanel Terminal.
       - name: Upload to the live site
-        uses: SamKirkland/FTP-Deploy-Action@4.0.0
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: 23.153.104.119
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
           server-dir: /webtools.sarwar.com.bd/public_html/
+          # Don't set "exclude". Version 4.0.0 stopped at .github folders inside packages without
+          # an error, so it uploaded everything each time. The defaults of 4.4.0 skip them.
+          # Excluding vendor would delete it from the server.
+
+      # If the upload fails, this is skipped and the maintenance page stays for up to an hour.
+      # Use "Re-run failed jobs" on GitHub to finish the upload.
+      - name: Remove the maintenance page
+        env:
+          FTP_LOGIN: ${{ secrets.ftp_username }}:${{ secrets.ftp_password }}
+        run: curl --silent --show-error --fail --retry 3 --connect-timeout 20 --user "$FTP_LOGIN" --quote "DELE /webtools.sarwar.com.bd/public_html/storage/framework/maintenance.php" --output /dev/null "ftp://23.153.104.119/"
