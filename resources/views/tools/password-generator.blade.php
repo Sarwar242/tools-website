@@ -258,16 +258,31 @@ document.addEventListener('DOMContentLoaded', function() {
         strengthText.className = `text-sm font-semibold ${color.replace('bg-', 'text-')}`;
     }
 
-    generateBtn.addEventListener('click', function() {
+    function showNewPassword() {
         const password = generatePassword();
         if (password) {
             passwordOutput.value = password;
             updateStrengthIndicator(password);
             copyBtn.disabled = false;
         }
+        return password;
+    }
+
+    // The first password is made when the page opens, so it counts as a use only if it is copied
+    let firstPasswordUnused = true;
+
+    generateBtn.addEventListener('click', function() {
+        if (showNewPassword()) {
+            firstPasswordUnused = false;
+            window.countToolUse?.('password_generator');
+        }
     });
 
     copyBtn.addEventListener('click', function() {
+        if (firstPasswordUnused) {
+            firstPasswordUnused = false;
+            window.countToolUse?.('password_generator');
+        }
         passwordOutput.select();
         document.execCommand('copy');
         
@@ -293,6 +308,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         bulkPasswords.value = passwords.join('\n');
+        if (passwords.length) window.countToolUse?.('password_generator');
         bulkOutput.classList.remove('hidden');
     });
 
@@ -321,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Generate on load
-    generateBtn.click();
+    showNewPassword();
 });
 </script>
 

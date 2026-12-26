@@ -201,6 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
             jsonOutput.value = formatted;
             showStatus('✓ JSON formatted successfully!', 'success');
             updateStats(formatted);
+            window.countToolUse?.('json_formatter');
             enableOutputButtons();
         } catch (e) {
             showStatus(`Invalid JSON: ${e.message}`, 'error');
@@ -223,6 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Show structure info
             const keys = Object.keys(parsed).length;
             showStatus(`✓ Valid JSON with ${keys} top-level ${keys === 1 ? 'key' : 'keys'}`, 'success');
+            window.countToolUse?.('json_formatter');
         } catch (e) {
             showStatus(`Invalid JSON: ${e.message}`, 'error');
         }
@@ -244,6 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const saved = input.length - minified.length;
             showStatus(`✓ JSON minified! Saved ${saved} characters (${Math.round(saved/input.length*100)}%)`, 'success');
             updateStats(minified);
+            window.countToolUse?.('json_formatter');
             enableOutputButtons();
         } catch (e) {
             showStatus(`Invalid JSON: ${e.message}`, 'error');

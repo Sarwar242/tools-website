@@ -210,6 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const caseType = this.dataset.case;
             textInput.value = convertCase(text, caseType);
+            window.countToolUse?.('text_case_converter');
             updateStats();
         });
     });

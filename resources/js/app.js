@@ -185,3 +185,14 @@ if (!localStorage.getItem('theme') && window.matchMedia) {
     const systemTheme = mediaQuery.matches ? 'dark' : 'light';
     window.ThemeManager.switchTheme(systemTheme);
 }
+
+// Tools that run in the browser call this after each result, so the counts on the home page include them.
+// Only the tool's name is sent. A failed request must not disturb the visitor.
+window.countToolUse = (tool) => {
+    fetch('/api/v1/usage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ tool }),
+        keepalive: true
+    }).catch(() => {});
+};

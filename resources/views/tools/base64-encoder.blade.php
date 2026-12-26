@@ -151,6 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
         try {
             const encoded = btoa(unescape(encodeURIComponent(input)));
             encodeOutput.value = encoded;
+            window.countToolUse?.('base64_encoder');
             copyEncodeBtn.disabled = false;
         } catch (e) {
             alert('Error encoding text: ' + e.message);
@@ -168,6 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
         try {
             const decoded = decodeURIComponent(escape(atob(input)));
             decodeOutput.value = decoded;
+            window.countToolUse?.('base64_encoder');
             copyDecodeBtn.disabled = false;
             decodeError.classList.add('hidden');
         } catch (e) {

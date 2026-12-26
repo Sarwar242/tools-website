@@ -23,19 +23,29 @@ class ToolUsage extends Model
         'used_at' => 'datetime'
     ];
 
+    /** Tools that run in the browser and report each use through the API. */
+    public const BROWSER_TOOLS = [
+        'json_formatter',
+        'password_generator',
+        'base64_encoder',
+        'text_case_converter',
+        'sitemap_generator',
+        'url_encoder',
+    ];
+
     /**
-     * Log tool usage
+     * Log tool usage. A failure here is reported but never stops the tool from working.
      */
     public static function logUsage($toolName, $ipAddress, $userAgent = null, $isPremium = false, $metadata = null)
     {
-        return self::create([
+        return rescue(fn () => self::create([
             'tool_name' => $toolName,
             'ip_address' => $ipAddress,
-            'user_agent' => $userAgent,
+            'user_agent' => $userAgent === null ? null : mb_substr($userAgent, 0, 255), // Column limit
             'is_premium' => $isPremium,
             'metadata' => $metadata,
             'used_at' => now()
-        ]);
+        ]));
     }
 
     /**

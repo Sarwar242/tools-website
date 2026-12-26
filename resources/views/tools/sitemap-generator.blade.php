@@ -159,6 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Display output
         sitemapOutput.value = sitemap;
+        window.countToolUse?.('sitemap_generator');
         outputSection.classList.remove('hidden');
         outputSection.scrollIntoView({ behavior: 'smooth' });
     });

@@ -62,16 +62,11 @@ class QRController extends Controller
             }
 
             // Log usage
-            \App\Models\ToolUsage::create([
-                'tool_name' => 'qr_generator_advanced',
-                'ip_address' => $request->ip(),
-                'user_agent' => $request->userAgent(),
-                'parameters' => json_encode([
-                    'format' => $format,
-                    'size' => $size,
-                    'data_length' => strlen($data),
-                    'error_correction' => $errorCorrection
-                ])
+            \App\Models\ToolUsage::logUsage('qr_generator_advanced', $request->ip(), $request->userAgent(), false, [
+                'format' => $format,
+                'size' => $size,
+                'data_length' => strlen($data),
+                'error_correction' => $errorCorrection
             ]);
 
             return response()->json([

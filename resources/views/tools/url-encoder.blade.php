@@ -180,6 +180,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 encoded = encodeURI(input);
             }
             encodeOutput.value = encoded;
+            window.countToolUse?.('url_encoder');
             copyEncodeBtn.disabled = false;
         } catch (e) {
             alert('Error encoding URL: ' + e.message);
@@ -198,6 +199,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Try decodeURIComponent first (handles both encoding types)
             const decoded = decodeURIComponent(input);
             decodeOutput.value = decoded;
+            window.countToolUse?.('url_encoder');
             copyDecodeBtn.disabled = false;
             decodeError.classList.add('hidden');
         } catch (e) {
@@ -205,6 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Fallback to decodeURI
                 const decoded = decodeURI(input);
                 decodeOutput.value = decoded;
+                window.countToolUse?.('url_encoder');
                 copyDecodeBtn.disabled = false;
                 decodeError.classList.add('hidden');
             } catch (e2) {
