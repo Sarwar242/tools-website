@@ -264,7 +264,7 @@
             <p><strong>ToolHub - Free Online Tools</strong></p>
             <p><strong>Email:</strong> info@sarwar.com.bd</p>
             <p><strong>Website:</strong> <a href="https://webtools.sarwar.com.bd" class="text-blue-600 hover:text-blue-500">webtools.sarwar.com.bd</a></p>
-            <p><strong>Portfolio:</strong> <a href="https://sarwar.com.bd" class="text-blue-600 hover:text-blue-500">sarwar.com.bd</a></p>
+            <p><strong>Portfolio:</strong> <a href="https://sarwar.com.bd" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-500">sarwar.com.bd</a></p>
         </div>
 
         <hr class="my-8">

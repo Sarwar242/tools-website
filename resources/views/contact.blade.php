@@ -45,7 +45,7 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">Website</h3>
-                        <a href="https://sarwar.com.bd" target="_blank" class="text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                        <a href="https://sarwar.com.bd" rel="noopener" target="_blank" class="text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
                             sarwar.com.bd
                         </a>
                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Visit our portfolio and blog</p>
@@ -63,7 +63,7 @@
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">Follow Us</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-2">Connect with us on social media</p>
                         <div class="flex space-x-3">
-                            <a href="https://blog.sarwar.com.bd" target="_blank" class="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
+                            <a href="https://blog.sarwar.com.bd" rel="noopener" target="_blank" class="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
                                 <i class="fas fa-blog text-xl"></i>
                             </a>
                         </div>
@@ -143,11 +143,11 @@
             All tools are designed with privacy and security in mind. Most processing happens directly in your browser, and we never sell or share your data with third parties.
         </p>
         <div class="flex flex-wrap gap-4 mt-6">
-            <a href="https://sarwar.com.bd" target="_blank" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
+            <a href="https://sarwar.com.bd" rel="noopener" target="_blank" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
                 <i class="fas fa-user mr-2"></i>
                 Visit Portfolio
             </a>
-            <a href="https://blog.sarwar.com.bd" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors">
+            <a href="https://blog.sarwar.com.bd" rel="noopener" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors">
                 <i class="fas fa-blog mr-2"></i>
                 Read Blog
             </a>
