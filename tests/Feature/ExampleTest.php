@@ -63,4 +63,15 @@ class ExampleTest extends TestCase
     {
         $this->get('/clear-cache-deploy')->assertNotFound();
     }
+
+    public function test_ad_positions_show_no_placeholder_box(): void
+    {
+        foreach ([false, true] as $enabled) {
+            config(['services.adsense.enabled' => $enabled]);
+            foreach (['/tools', '/tools/json-formatter', '/tools/qr-generator'] as $page) {
+                $html = $this->get($page)->assertOk()->assertDontSee('Advertisement Space')->getContent();
+                $this->assertSame($enabled, str_contains($html, 'class="ad-space"'));
+            }
+        }
+    }
 }

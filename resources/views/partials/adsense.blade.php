@@ -1,7 +1,6 @@
-{{-- Google AdSense Ad Unit --}}
+{{-- Google AdSense ad unit. It takes no space until Google delivers an ad (see .ad-space in app.css). --}}
 @if(config('services.adsense.enabled', false))
-    <div class="adsense-container my-6">
-        <!-- Google AdSense Ad -->
+    <div class="ad-space">
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="{{ config('services.adsense.client_id') }}"
@@ -11,14 +10,5 @@
         <script>
             (adsbygoogle = window.adsbygoogle || []).push({});
         </script>
-    </div>
-@else
-    {{-- Ad Placeholder for Development --}}
-    <div class="my-6 p-8 bg-gray-100 dark:bg-gray-800 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
-        <div class="text-center text-gray-500 dark:text-gray-400">
-            <i class="fas fa-ad text-3xl mb-2"></i>
-            <p class="font-medium">Advertisement Space</p>
-            <p class="text-sm mt-1">AdSense ad will appear here when enabled</p>
-        </div>
     </div>
 @endif

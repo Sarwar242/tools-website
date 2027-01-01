@@ -86,3 +86,15 @@
     to { transform: rotate(360deg); }
   }
 }
+
+/* An ad position takes no space until Google marks its ad as filled. max-height, not
+   height or display, because AdSense sets height on its parents and needs a width to measure. */
+.ad-space {
+  margin-block: 1.5rem;
+}
+
+.ad-space:not(:has(ins[data-ad-status="filled"])) {
+  max-height: 0;
+  margin-block: 0;
+  overflow: hidden;
+}
